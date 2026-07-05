@@ -1,0 +1,106 @@
+:root {
+  --color-primary: #DC2626;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #EF4444;
+  --color-accent: #FBBF24;
+  --color-background: #FEF2F2;
+  --color-foreground: #7F1D1D;
+  --color-muted: #F0EDF1;
+  --color-border: #FECACA;
+  --color-ring: #DC2626;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Focus visibility for keyboard navigation */
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Cursor affordance on all clickable elements */
+a, button, [role="button"], .cursor-pointer {
+  cursor: pointer;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero background: bold geometric block pattern */
+.hero-pattern {
+  background-color: var(--color-primary);
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255,255,255,0.06) 25%, var(--color-primary) 25%);
+  background-position: 40px 0, 40px 0, 0 0, 0 0;
+  background-size: 80px 80px;
+  background-repeat: repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pattern {
+    animation: pattern-drift 30s linear infinite;
+  }
+}
+
+@keyframes pattern-drift {
+  from { background-position: 40px 0, 40px 0, 0 0, 0 0; }
+  to { background-position: 40px 800px, 40px 800px, 0 800px, 0 800px; }
+}
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.animate-bounce-down {
+  animation: bounce-down 1.8s ease-in-out infinite;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Lightbox */
+#lightbox {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* Custom scrollbar (non-essential, purely aesthetic) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-muted);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 999px;
+}
